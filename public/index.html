@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <title>Dashboard Node + Postgres</title>
+</head>
+<body>
+    <div id="container">
+        <header>
+            Implementar servidor Node y conectarse a una base de Postgres
+        </header>
+
+        <section>
+            <h3>Objetivo</h3>
+            <p>
+                Implementar un servidor en Node.js que use el paquete PG para conectarse a PostgreSQL mediante 
+                dos enfoques (configuración de campos y connection string), utilizando pool de conexiones, 
+                exponiendo endpoints GET y mostrando los datos en un frontend simple.
+            </p>
+            <h3>EndPoints</h3>
+            <p> para este proyecto se utilizaron los siguientes endpoint:</p>
+            <table border="1" cellspacing="0" cellpadding="8">
+                <thead>
+                    <tr>
+                    <th>Endpoint</th>
+                    <th>Método</th>
+                    <th>Funcionalidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                    <td>/finanzas</td>
+                    <td>GET</td>
+                    <td>Lista todos los registros de la tabla <code>finanzas_personales</code> y los muestra como tabla en el frontend.</td>
+                    </tr>
+                    <tr>
+                    <td>/clientes</td>
+                    <td>GET</td>
+                    <td>Lista todos los registros de la tabla <code>clientes</code> y los muestra como lista en el frontend.</td>
+                    </tr>
+                </tbody>
+                </table>
+
+            <div class="buttons">
+                <button id="btnFinanzas">Finanzas</button>
+                <button id="btnClientes">Clientes</button>
+            </div>
+
+            <div id="finanzasDiv" style="display:none;">
+                <p class="error" id="errorFinanzas"></p>
+                <table id="tablaFinanzas">
+                    <thead>
+                        <tr><th>ID</th><th>Descripción</th><th>Monto</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="clientesDiv" style="display:none;">
+                <p class="error" id="errorClientes"></p>
+                <ul id="listaClientes"></ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>Proyecto con fines Educativos para el curso de Full Stack de Sence 2025-2026 </footer>
+
+    <script src="/js/clientes.js" defer></script>
+    <script src="/js/finanzas.js" defer></script>
+    <script src="/js/index.js" defer></script>
+</body>
+</html>
